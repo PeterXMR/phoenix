@@ -225,3 +225,7 @@ val testnetElectrumServersOnion by lazy {
 }
 
 expect fun platformElectrumRegtestConf(): ServerAddress
+
+expect fun platformSignetHost(): String
+
+fun platformElectrumSignetConf(): ServerAddress = ServerAddress(host = platformSignetHost(), port = 50001, tls = TcpSocket.TLS.DISABLED)

@@ -26,6 +26,7 @@ import fr.acinq.lightning.payment.LiquidityPolicy
 import fr.acinq.lightning.utils.msat
 import fr.acinq.lightning.utils.sat
 import fr.acinq.phoenix.PhoenixBusiness
+import fr.acinq.phoenix.data.platformSignetHost
 import fr.acinq.phoenix.shared.BuildVersions
 import fr.acinq.lightning.logging.info
 import fr.acinq.lightning.wire.OfferTypes
@@ -85,9 +86,9 @@ class NodeParamsManager(
     }
 
     companion object {
-        val chain = Chain.Testnet3
+        val chain = Chain.Signet
         val trampolineNodeId = PublicKey.fromHex("03933884aaf1d6b108397e5efe5c86bcf2d8ca8d2f700eda99db9214fc2712b134")
-        val trampolineNodeUri = NodeUri(id = trampolineNodeId, "13.248.222.197", 9735)
+        val trampolineNodeUri = NodeUri(id = trampolineNodeId, platformSignetHost(), 9735)
         val trampolineNodeOnionUri = NodeUri(id = trampolineNodeId, "iq7zhmhck54vcax2vlrdcavq2m32wao7ekh6jyeglmnuuvv3js57r4id.onion", 9735)
         const val remoteSwapInXpub = "tpubDAmCFB21J9ExKBRPDcVxSvGs9jtcf8U1wWWbS1xTYmnUsuUHPCoFdCnEGxLE3THSWcQE48GHJnyz8XPbYUivBMbLSMBifFd3G9KmafkM9og"
         val defaultLiquidityPolicy = LiquidityPolicy.Auto(
