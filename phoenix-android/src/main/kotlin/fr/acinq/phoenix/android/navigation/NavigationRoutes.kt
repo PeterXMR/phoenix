@@ -65,5 +65,6 @@ sealed class Screen(val route: String) {
         data object Notifications: Screen("notifications")
         data object Contacts: Screen("settings/contacts")
         data object Experimental: Screen("settings/experimental")
+        data object PqbVault: Screen("settings/pqbvault")
     }
 }

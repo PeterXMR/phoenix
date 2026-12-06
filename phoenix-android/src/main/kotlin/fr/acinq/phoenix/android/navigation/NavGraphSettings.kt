@@ -37,6 +37,7 @@ import fr.acinq.phoenix.android.settings.AppAccessSettings
 import fr.acinq.phoenix.android.settings.troubleshoot.TroubleshootingView
 import fr.acinq.phoenix.android.settings.DisplayPrefsView
 import fr.acinq.phoenix.android.settings.ExperimentalView
+import fr.acinq.phoenix.android.settings.pqb.PqbVaultView
 import fr.acinq.phoenix.android.settings.ForceCloseView
 import fr.acinq.phoenix.android.settings.NotificationsView
 import fr.acinq.phoenix.android.settings.PaymentSettingsView
@@ -170,6 +171,10 @@ fun NavGraphBuilder.settingsNavGraph(navController: NavController, appViewModel:
     )) { backStackEntry, _, business ->
         val showAddContactDialog = backStackEntry.arguments?.getBoolean("showAddContactDialog") ?: false
         SettingsContactsView(business = business, onBackClick = { navController.popBackStack() }, immediatelyShowAddContactDialog = showAddContactDialog)
+    }
+
+    businessComposable(Screen.BusinessNavGraph.PqbVault.route, appViewModel) { _, _, business ->
+        PqbVaultView(business = business, onBackClick = { navController.popBackStack() })
     }
 
     businessComposable(Screen.BusinessNavGraph.Experimental.route, appViewModel) { _, walletId, business ->
