@@ -21,6 +21,7 @@ System.setProperty("includeAndroid", (!skipAndroid).toString())
 
 // The shared app is always included.
 include(":phoenix-shared")
+include(":phoenix-pqb")
 
 // Android apps are optional.
 if (!skipAndroid) {
