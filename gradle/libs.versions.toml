@@ -1,6 +1,7 @@
 [versions]
 lightningkmp = "1.13.2"
 secp256k1 = "0.24.0" # keep in check with lightning-kmp secp version
+bitcoinkmp = "0.32.0"
 
 kotlin = "2.3.10"
 ktor = "3.4.0"
@@ -47,6 +48,10 @@ kgp = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kot
 serialization = { module = "org.jetbrains.kotlin:kotlin-serialization", version.ref = "kotlin" }
 sqldelight-plugin = { group = "app.cash.sqldelight", name = "gradle-plugin", version.ref = "sqldelight" }
 fcm-plugin = { module = "com.google.gms:google-services", version = "4.4.4" }
+bitcoinkmp = { module = "fr.acinq.bitcoin:bitcoin-kmp", version.ref = "bitcoinkmp" }
+secp256k1-jni-jvm = { module = "fr.acinq.secp256k1:secp256k1-kmp-jni-jvm", version.ref = "secp256k1" }
+serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
+junit = { module = "junit:junit", version.ref = "junit" }
 
 [plugins]
 compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }

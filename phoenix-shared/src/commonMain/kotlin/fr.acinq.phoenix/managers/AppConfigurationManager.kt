@@ -11,6 +11,7 @@ import fr.acinq.phoenix.data.StartupParams
 import fr.acinq.phoenix.data.mainnetElectrumServers
 import fr.acinq.phoenix.data.mainnetElectrumServersOnion
 import fr.acinq.phoenix.data.platformElectrumRegtestConf
+import fr.acinq.phoenix.data.platformElectrumSignetConf
 import fr.acinq.phoenix.data.testnetElectrumServers
 import fr.acinq.phoenix.data.testnetElectrumServersOnion
 import fr.acinq.phoenix.defaultScope
@@ -66,7 +67,7 @@ class AppConfigurationManager(
         Chain.Mainnet -> if (isTorEnabled) mainnetElectrumServersOnion.random() else mainnetElectrumServers.random()
         Chain.Testnet3 -> if (isTorEnabled) testnetElectrumServersOnion.random() else testnetElectrumServers.random()
         Chain.Testnet4 -> TODO()
-        Chain.Signet -> TODO()
+        Chain.Signet -> platformElectrumSignetConf()
         Chain.Regtest -> platformElectrumRegtestConf()
     }
 

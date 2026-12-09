@@ -89,6 +89,7 @@ kotlin {
 //noinspection UseTomlInstead
 dependencies {
     implementation(project(":phoenix-shared"))
+    implementation(project(":phoenix-pqb"))
 
     // -- AndroidX
     implementation("androidx.core:core-ktx:${libs.versions.androidx.corektx.get()}")
